@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>jupitos × H&Z — Welcome Day</title>
+<style>
+  :root {
+    --navy: #0A1E6E;
+    --blue: #4B96D2;
+    --lblue: #96D2E5;
+    --yellow: #FFE600;
+    --cream: #ECE7E3;
+    --pink: #D8356E;
+    --white: #FFFFFF;
+    --gray0: #F7F6F4;
+    --gray1: #EEECE9;
+    --gray2: #CCCBC8;
+    --gray3: #888784;
+    --text: #1A1A1A;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--gray0);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(10,30,110,0.18);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 0;
+    flex: 1;
+  }
+  .brand-dot {
+    width: 32px; height: 32px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: var(--navy);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 15px; font-weight: 700; color: var(--white);
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 11px; color: rgba(150,210,229,0.7);
+    margin-top: 1px;
+  }
+  .header-meta {
+    display: flex; align-items: center; gap: 20px;
+    padding: 16px 0;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px; font-weight: 600; color: var(--lblue);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .meta-pill svg { opacity: 0.7; }
+  .nav-tabs {
+    display: flex; align-items: stretch; gap: 0;
+    border-left: 1px solid rgba(255,255,255,0.08);
+    margin-left: 20px;
+  }
+  .nav-tab {
+    padding: 0 18px;
+    display: flex; align-items: center;
+    font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.45);
+    cursor: pointer; border: none; background: none;
+    border-bottom: 3px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: rgba(255,255,255,0.8); }
+  .nav-tab.active { color: var(--yellow); border-bottom-color: var(--yellow); }
+
+  /* ── MAIN ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── AGENDA VIEW ── */
+  .agenda-hero {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 24px;
+    position: relative; overflow: hidden;
+  }
+  .agenda-hero::before {
+    content: '';
+    position: absolute; right: -40px; top: -40px;
+    width: 220px; height: 220px;
+    background: var(--yellow);
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+  .agenda-hero-left h1 {
+    font-size: 28px; font-weight: 800; color: var(--white);
+    letter-spacing: -0.03em; line-height: 1.15;
+  }
+  .agenda-hero-left h1 span { color: var(--yellow); }
+  .agenda-hero-left p {
+    font-size: 13px; color: rgba(150,210,229,0.7);
+    margin-top: 8px;
+  }
+  .agenda-hero-right {
+    display: flex; flex-direction: column; gap: 8px; flex-shrink: 0;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 10px 16px;
+    text-align: right;
+  }
+  .hero-stat-val { font-size: 18px; font-weight: 800; color: var(--yellow); }
+  .hero-stat-label { font-size: 10px; color: rgba(150,210,229,0.6); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .agenda-grid { display: flex; flex-direction: column; gap: 12px; }
+
+  .slot {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .slot:hover { box-shadow: 0 4px 20px rgba(10,30,110,0.08); }
+
+  .slot-header {
+    display: grid;
+    grid-template-columns: 80px 4px 1fr auto;
+    gap: 0 16px;
+    align-items: stretch;
+    padding: 18px 20px;
+    cursor: pointer;
+  }
+  .slot-time {
+    font-size: 18px; font-weight: 800; color: var(--navy);
+    letter-spacing: -0.03em; align-self: center;
+    line-height: 1;
+  }
+  .slot-time small {
+    display: block; font-size: 10px; font-weight: 600;
+    color: var(--gray3); letter-spacing: 0.06em; margin-top: 3px;
+  }
+  .slot-accent {
+    width: 4px; border-radius: 2px;
+    background: var(--blue);
+    align-self: stretch;
+  }
+  .slot-accent.yellow { background: var(--yellow); }
+  .slot-accent.pink { background: var(--pink); }
+  .slot-accent.lblue { background: var(--lblue); }
+
+  .slot-content { align-self: center; }
+  .slot-label {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--blue);
+    margin-bottom: 4px;
+  }
+  .slot-label.yellow { color: #B8921A; }
+  .slot-label.pink { color: var(--pink); }
+  .slot-title {
+    font-size: 16px; font-weight: 700; color: var(--navy);
+    line-height: 1.3;
+  }
+  .slot-sub {
+    font-size: 12px; color: var(--gray3);
+    margin-top: 3px; line-height: 1.5;
+  }
+  .slot-location {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; color: var(--gray3);
+    background: var(--gray0); border: 1px solid var(--gray1);
+    border-radius: 20px; padding: 4px 10px;
+    white-space: nowrap; align-self: center;
+  }
+  .slot-expand { 
+    padding: 0 20px 18px 120px;
+    border-top: 1px solid var(--gray1);
+    display: none;
+  }
+  .slot-expand.open { display: block; }
+  .expand-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 14px;
+  }
+  .expand-block { }
+  .expand-block h4 {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--gray3); margin-bottom: 8px;
+  }
+  .todo-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 7px 0; border-bottom: 1px solid var(--gray1);
+    font-size: 13px; line-height: 1.4;
+  }
+  .todo-item:last-child { border-bottom: none; }
+  .todo-check {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 1.5px solid var(--gray2); background: var(--white);
+    flex-shrink: 0; cursor: pointer; margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .todo-check.done { background: var(--navy); border-color: var(--navy); }
+  .todo-check.done::after { content: '✓'; font-size: 10px; color: white; font-weight: 700; }
+  .todo-text { flex: 1; color: var(--text); }
+  .todo-text.done { text-decoration: line-through; color: var(--gray3); }
+  .todo-owner {
+    font-size: 10px; font-weight: 600; color: var(--blue);
+    background: rgba(75,150,210,0.08); border-radius: 4px;
+    padding: 1px 6px; white-space: nowrap;
+  }
+
+  /* ── COMMENTS ── */
+  .comments-section { margin-top: 14px; }
+  .comments-section h4 {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--gray3); margin-bottom: 10px;
+  }
+  .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .comment-item {
+    background: var(--gray0); border-radius: 8px;
+    padding: 10px 14px; font-size: 13px;
+  }
+  .comment-meta {
+    font-size: 11px; font-weight: 600; color: var(--blue);
+    margin-bottom: 4px; display: flex; justify-content: space-between;
+  }
+  .comment-ts { color: var(--gray3); font-weight: 400; }
+  .comment-input-row {
+    display: flex; gap: 8px;
+  }
+  .comment-name {
+    width: 120px; padding: 8px 10px;
+    border: 1px solid var(--gray2); border-radius: 8px;
+    font-size: 13px; font-family: inherit; background: white;
+    flex-shrink: 0;
+  }
+  .comment-text {
+    flex: 1; padding: 8px 12px;
+    border: 1px solid var(--gray2); border-radius: 8px;
+    font-size: 13px; font-family: inherit; background: white;
+    resize: none;
+  }
+  .comment-name:focus, .comment-text:focus {
+    outline: none; border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(75,150,210,0.12);
+  }
+  .btn-comment {
+    padding: 8px 14px; background: var(--navy); color: white;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit; white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .btn-comment:hover { background: #0d2a9e; }
+
+  /* ── TODO VIEW ── */
+  .todo-view-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+  }
+  .todo-view-header h2 { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .progress-bar-wrap {
+    background: var(--gray1); border-radius: 20px; height: 8px;
+    margin-bottom: 28px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--navy); border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 12px; font-weight: 600; color: var(--gray3);
+    margin-bottom: 10px; display: flex; justify-content: space-between;
+  }
+  .todo-section-title {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--gray3);
+    padding: 16px 0 8px; border-bottom: 1px solid var(--gray1);
+    margin-bottom: 4px;
+  }
+  .todo-master-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 16px; background: white; border-radius: 8px;
+    margin-bottom: 6px; border: 1px solid rgba(0,0,0,0.05);
+    cursor: pointer; transition: box-shadow 0.12s;
+  }
+  .todo-master-item:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+  .todo-master-item .todo-check { flex-shrink: 0; }
+  .todo-master-text { flex: 1; font-size: 14px; }
+  .todo-master-text.done { text-decoration: line-through; color: var(--gray3); }
+  .todo-slot-tag {
+    font-size: 10px; font-weight: 600; color: white;
+    background: var(--navy); border-radius: 4px; padding: 2px 8px;
+  }
+  .todo-dl { font-size: 11px; color: var(--gray3); }
+
+  /* ── PARTICIPANTS VIEW ── */
+  .pax-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px; margin-top: 20px;
+  }
+  .pax-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.06);
+    padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .pax-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .pax-info { flex: 1; }
+  .pax-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+  .pax-role { font-size: 11px; color: var(--gray3); margin-top: 2px; }
+  .pax-company {
+    font-size: 10px; font-weight: 600; color: var(--blue);
+    background: rgba(75,150,210,0.08); border-radius: 4px;
+    padding: 2px 7px; display: inline-block; margin-top: 6px;
+  }
+  .pax-add-row {
+    margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .pax-input {
+    padding: 9px 12px; border: 1px solid var(--gray2); border-radius: 8px;
+    font-size: 13px; font-family: inherit; background: white;
+    min-width: 140px;
+  }
+  .pax-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(75,150,210,0.12); }
+  .btn-add-pax {
+    padding: 9px 16px; background: var(--navy); color: white;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 600;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn-add-pax:hover { background: #0d2a9e; }
+  .pax-count {
+    font-size: 13px; font-weight: 600; color: var(--gray3);
+    align-self: center;
+  }
+
+  /* ── INFO CARDS ── */
+  .info-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    margin-bottom: 28px;
+  }
+  .info-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid rgba(0,0,0,0.06);
+    padding: 16px 18px;
+  }
+  .info-card-val { font-size: 26px; font-weight: 800; color: var(--navy); }
+  .info-card-label { font-size: 11px; font-weight: 600; color: var(--gray3); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .expand-grid { grid-template-columns: 1fr; }
+    .agenda-hero { flex-direction: column; }
+    .header-meta { display: none; }
+    .nav-tab { padding: 0 12px; font-size: 11px; }
+    .slot-header { grid-template-columns: 64px 4px 1fr; }
+    .slot-location { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-dot">j×H</div>
+      <div>
+        <div class="brand-title">jupitos × H&Z Welcome Day</div>
+        <div class="brand-sub">Event Planning · HIVE Munich · 10.07.2026</div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-pill">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Fr. 10. Juli 2026
+      </div>
+      <div class="meta-pill">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        HIVE Munich
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="showView('agenda')">Agenda</button>
+      <button class="nav-tab" onclick="showView('todos')">To-Dos</button>
+      <button class="nav-tab" onclick="showView('people')">Teilnehmer</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ══ AGENDA VIEW ══ -->
+  <div class="view active" id="view-agenda">
+    <div class="agenda-hero">
+      <div class="agenda-hero-left">
+        <h1>Welcome Day<br><span>jupitos × H&Z</span></h1>
+        <p>Freitag, 10. Juli 2026 · HIVE Munich · 09:00 – Open End</p>
+      </div>
+      <div class="agenda-hero-right">
+        <div class="hero-stat">
+          <div class="hero-stat-val">6</div>
+          <div class="hero-stat-label">Agenda Slots</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-val" id="stat-todos">–</div>
+          <div class="hero-stat-label">Offene To-Dos</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agenda-grid" id="agenda-grid"></div>
+  </div>
+
+  <!-- ══ TODOS VIEW ══ -->
+  <div class="view" id="view-todos">
+    <div class="todo-view-header">
+      <h2>Alle To-Dos</h2>
+      <span class="pax-count" id="todo-progress-label"></span>
+    </div>
+    <div class="progress-label">
+      <span>Fortschritt</span>
+      <span id="todo-pct">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="todo-bar" style="width:0%"></div></div>
+    <div id="todos-master"></div>
+  </div>
+
+  <!-- ══ PEOPLE VIEW ══ -->
+  <div class="view" id="view-people">
+    <div class="todo-view-header">
+      <h2>Teilnehmer</h2>
+      <span class="pax-count" id="pax-count-label"></span>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-val" id="pax-total">0</div>
+        <div class="info-card-label">Gesamt</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-val" id="pax-jupitos">0</div>
+        <div class="info-card-label">jupitos</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-val" id="pax-hz">0</div>
+        <div class="info-card-label">H&Z Group</div>
+      </div>
+    </div>
+    <div class="pax-add-row">
+      <input class="pax-input" id="pax-name" placeholder="Name" />
+      <input class="pax-input" id="pax-role" placeholder="Rolle" />
+      <input class="pax-input" id="pax-company" placeholder="Firma / Unit" />
+      <button class="btn-add-pax" onclick="addPax()">+ Hinzufügen</button>
+    </div>
+    <div class="pax-grid" id="pax-grid"></div>
+  </div>
+
+</main>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────
+const SLOTS = [
+  {
+    id: "kickoff",
+    time: "09:00",
+    duration: "75'",
+    accent: "yellow",
+    label: "Morning Kick-off",
+    labelColor: "yellow",
+    title: "Shared Breakfast & Jour Fixe",
+    sub: "Shared Vision H&Z × jupitos (20') · jupitos in a Nutshell + Personal Intros & Joint Opportunity Spotlight (40')",
+    location: "Bar Centrale",
+    todos: [
+      { text: "Catering bestellen (Brezn, Kaffee, Säfte, Obst)", owner: "Jana P.", dl: "25.06." },
+      { text: "Tische & Namensschilder vorbereiten", owner: "Event-Team", dl: "09.07." },
+      { text: "Beamer / Screen testen", owner: "Jana P.", dl: "09.07." },
+      { text: "Präsentation Shared Vision finalisieren", owner: "Jana P.", dl: "08.07." },
+      { text: "jupitos in a Nutshell abstimmen — Redezeit (max 2 Min / Person)", owner: "jupitos CEO", dl: "04.07." },
+      { text: "Joint Opportunity Spotlight vorbereiten (3–4 konkrete Themen)", owner: "Jana P.", dl: "07.07." },
+    ]
+  },
+  {
+    id: "tour",
+    time: "10:15",
+    duration: "45'",
+    accent: "",
+    label: "House Tour & Showdown",
+    labelColor: "",
+    title: "HIVE Tour + Quiz Challenge",
+    sub: "Get-to-know Format · Merch Drop",
+    location: "HIVE + Loft",
+    todos: [
+      { text: "Quiz-Fragen ausarbeiten (ca. 10, Teamformat, HHH-Style)", owner: "Jana P.", dl: "04.07." },
+      { text: "Merch bestellen & bereitstellen (Items abstimmen: Caps? Hoodies?)", owner: "Event-Team", dl: "02.07." },
+      { text: "Tourführung mit HIVE koordinieren", owner: "Jana P.", dl: "25.06." },
+      { text: "Teamaufteilung für Quiz planen (mixed jupitos/H&Z)", owner: "Jana P.", dl: "09.07." },
+    ]
+  },
+  {
+    id: "group",
+    time: "11:00",
+    duration: "60'",
+    accent: "pink",
+    label: "The Group Stage",
+    labelColor: "",
+    title: "H&Z Group — Entity & Tribe Spotlights",
+    sub: "Vorstellung der H&Z Group Entities & Tribes (exkl. aneon & H&Z Digital)",
+    location: "Boardroom",
+    todos: [
+      { text: "Präsentation H&Z Group (20 Min) finalisieren", owner: "MD/Partner", dl: "07.07." },
+      { text: "Vorstellungsformat je Entity abstimmen (5 Min / Tribe)", owner: "Jana P.", dl: "02.07." },
+      { text: "Welche Entities/Tribes präsentieren? Teilnehmerliste abstimmen", owner: "Jana P.", dl: "02.07." },
+    ]
+  },
+  {
+    id: "lunch",
+    time: "12:00",
+    duration: "75'",
+    accent: "lblue",
+    label: "Lunch Break",
+    labelColor: "",
+    title: "Shared Lunch",
+    sub: "Mixed Groups — keine reinen jupitos-Tische",
+    location: "Mixed Tables",
+    todos: [
+      { text: "Gruppeneinteilung planen (mixed)", owner: "Jana P.", dl: "09.07." },
+      { text: "Catering Lunch bestellen", owner: "Event-Team", dl: "02.07." },
+      { text: "Diät-Anforderungen erfassen (veggie, vegan, Allergien)", owner: "Event-Team", dl: "28.06." },
+      { text: "Anzahl Personen final bestätigen", owner: "Jana P.", dl: "30.06." },
+    ]
+  },
+  {
+    id: "life",
+    time: "13:15",
+    duration: "60'",
+    accent: "",
+    label: "Life @H&Z",
+    labelColor: "",
+    title: "Work & Ecosystem @H&Z",
+    sub: "Offices, Benefits & Everything Else",
+    location: "Boardroom",
+    todos: [
+      { text: "HR-Foliensatz finalisieren (Benefits, Tools, Onboarding-Infos)", owner: "HR", dl: "08.07." },
+      { text: "Feedback-Survey / QR-Code vorbereiten", owner: "Jana P.", dl: "07.07." },
+      { text: "Office-Kurzvideos / Fotos bereitstellen (München, andere Standorte)", owner: "HR", dl: "07.07." },
+    ]
+  },
+  {
+    id: "fadeout",
+    time: "14:15",
+    duration: "Open End",
+    accent: "yellow",
+    label: "Fade Out",
+    labelColor: "yellow",
+    title: "Back to Work & Open End",
+    sub: "Projektarbeit · Stay as long as you like",
+    location: "HIVE (flexibel)",
+    todos: [
+      { text: "Rückbau koordinieren (HIVE-Übergabe bis 17 Uhr)", owner: "Event-Team", dl: "10.07." },
+      { text: "Feedback zusammenfassen & teilen", owner: "Jana P.", dl: "11.07." },
+    ]
+  }
+];
+
+// ── STATE ─────────────────────────────────────────────────────
+function loadState() {
+  try { return JSON.parse(localStorage.getItem('jupitos_event') || '{}'); } catch { return {}; }
+}
+function saveState() {
+  try { localStorage.setItem('jupitos_event', JSON.stringify(STATE)); } catch {}
+}
+let STATE = loadState();
+if (!STATE.todos) STATE.todos = {};
+if (!STATE.comments) STATE.comments = {};
+if (!STATE.pax) STATE.pax = [
+  { name: "Jana Panhuyzen", role: "PMI Lead", company: "H&Z Group" }
+];
+
+// ── VIEWS ─────────────────────────────────────────────────────
+function showView(v) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(el => {
+    if (el.textContent.toLowerCase().includes(v === 'todos' ? 'to' : v === 'people' ? 'teil' : 'age')) el.classList.add('active');
+  });
+  if (v === 'todos') renderTodos();
+  if (v === 'people') renderPax();
+}
+// fix tab active
+function showView(name) {
+  document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach((el, i) => {
+    const views = ['agenda','todos','people'];
+    el.classList.toggle('active', views[i] === name);
+  });
+  if (name === 'todos') renderTodos();
+  if (name === 'people') renderPax();
+}
+
+// ── AGENDA ────────────────────────────────────────────────────
+function initAgenda() {
+  const grid = document.getElementById('agenda-grid');
+  grid.innerHTML = SLOTS.map(slot => {
+    const todos = slot.todos.map((t, i) => {
+      const key = `${slot.id}_${i}`;
+      const done = STATE.todos[key];
+      return `
+        <div class="todo-item">
+          <div class="todo-check ${done ? 'done' : ''}" onclick="toggleTodo('${slot.id}',${i},this)"></div>
+          <span class="todo-text ${done ? 'done' : ''}">${t.text}</span>
+          <span class="todo-owner">${t.owner}</span>
+          <span style="font-size:11px;color:var(--gray3);margin-left:6px">${t.dl}</span>
+        </div>`;
+    }).join('');
+
+    const commentsKey = slot.id;
+    const comments = (STATE.comments[commentsKey] || []).map(c => `
+      <div class="comment-item">
+        <div class="comment-meta">
+          <span>${escHtml(c.name)}</span>
+          <span class="comment-ts">${c.ts}</span>
+        </div>
+        <div>${escHtml(c.text)}</div>
+      </div>`).join('');
+
+    return `
+    <div class="slot" id="slot-${slot.id}">
+      <div class="slot-header" onclick="toggleSlot('${slot.id}')">
+        <div class="slot-time">${slot.time}<small>${slot.duration}</small></div>
+        <div class="slot-accent ${slot.accent}"></div>
+        <div class="slot-content">
+          <div class="slot-label ${slot.labelColor}">${slot.label}</div>
+          <div class="slot-title">${slot.title}</div>
+          <div class="slot-sub">${slot.sub}</div>
+        </div>
+        <div class="slot-location">
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          ${slot.location}
+        </div>
+      </div>
+      <div class="slot-expand" id="expand-${slot.id}">
+        <div class="expand-grid">
+          <div class="expand-block">
+            <h4>To-Dos</h4>
+            ${todos}
+          </div>
+          <div class="expand-block">
+            <div class="comments-section">
+              <h4>Kommentare & Notizen</h4>
+              <div class="comment-list" id="comments-${slot.id}">${comments}</div>
+              <div class="comment-input-row">
+                <input class="comment-name" id="cname-${slot.id}" placeholder="Dein Name" />
+                <textarea class="comment-text" id="ctext-${slot.id}" placeholder="Kommentar hinzufügen…" rows="2"></textarea>
+                <button class="btn-comment" onclick="addComment('${slot.id}')">↑</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  updateStats();
+}
+
+function toggleSlot(id) {
+  const el = document.getElementById('expand-' + id);
+  el.classList.toggle('open');
+}
+
+function toggleTodo(slotId, idx, el) {
+  const key = `${slotId}_${idx}`;
+  STATE.todos[key] = !STATE.todos[key];
+  saveState();
+  el.classList.toggle('done');
+  const txt = el.nextElementSibling;
+  txt.classList.toggle('done');
+  updateStats();
+  if (document.getElementById('view-todos').classList.contains('active')) renderTodos();
+}
+
+function addComment(slotId) {
+  const name = document.getElementById('cname-' + slotId).value.trim();
+  const text = document.getElementById('ctext-' + slotId).value.trim();
+  if (!text) return;
+  if (!STATE.comments[slotId]) STATE.comments[slotId] = [];
+  const ts = new Date().toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' }) + ' ' +
+             new Date().toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' });
+  STATE.comments[slotId].push({ name: name || 'Anonym', text, ts });
+  saveState();
+  const list = document.getElementById('comments-' + slotId);
+  const c = STATE.comments[slotId].slice(-1)[0];
+  list.insertAdjacentHTML('beforeend', `
+    <div class="comment-item">
+      <div class="comment-meta">
+        <span>${escHtml(c.name)}</span>
+        <span class="comment-ts">${c.ts}</span>
+      </div>
+      <div>${escHtml(c.text)}</div>
+    </div>`);
+  document.getElementById('ctext-' + slotId).value = '';
+}
+
+function updateStats() {
+  let total = 0, done = 0;
+  SLOTS.forEach(s => s.todos.forEach((_, i) => {
+    total++;
+    if (STATE.todos[`${s.id}_${i}`]) done++;
+  }));
+  const open = total - done;
+  const el = document.getElementById('stat-todos');
+  if (el) el.textContent = open;
+}
+
+// ── TODOS MASTER ──────────────────────────────────────────────
+function renderTodos() {
+  let total = 0, done = 0;
+  const html = SLOTS.map(slot => {
+    const items = slot.todos.map((t, i) => {
+      const key = `${slot.id}_${i}`;
+      const isDone = STATE.todos[key];
+      total++; if (isDone) done++;
+      return `
+        <div class="todo-master-item" onclick="toggleTodoMaster('${slot.id}',${i},this)">
+          <div class="todo-check ${isDone ? 'done' : ''}"></div>
+          <span class="todo-master-text ${isDone ? 'done' : ''}">${t.text}</span>
+          <span class="todo-slot-tag">${slot.time}</span>
+          <span class="todo-dl">${t.dl}</span>
+          <span style="font-size:11px;color:var(--blue);margin-left:6px;font-weight:600">${t.owner}</span>
+        </div>`;
+    }).join('');
+    return `<div class="todo-section-title">${slot.label} — ${slot.title}</div>${items}`;
+  }).join('');
+
+  document.getElementById('todos-master').innerHTML = html;
+  const pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById('todo-bar').style.width = pct + '%';
+  document.getElementById('todo-pct').textContent = pct + '%';
+  document.getElementById('todo-progress-label').textContent = `${done} / ${total} erledigt`;
+}
+
+function toggleTodoMaster(slotId, idx, row) {
+  const key = `${slotId}_${idx}`;
+  STATE.todos[key] = !STATE.todos[key];
+  saveState();
+  const check = row.querySelector('.todo-check');
+  const txt = row.querySelector('.todo-master-text');
+  check.classList.toggle('done');
+  txt.classList.toggle('done');
+  renderTodos();
+  updateStats();
+  // sync agenda view if open
+  const agendaCheck = document.querySelector(`#slot-${slotId} .todo-item:nth-child(${idx+1}) .todo-check`);
+  if (agendaCheck) {
+    agendaCheck.classList.toggle('done', STATE.todos[key]);
+    agendaCheck.nextElementSibling.classList.toggle('done', STATE.todos[key]);
+  }
+}
+
+// ── PARTICIPANTS ───────────────────────────────────────────────
+function renderPax() {
+  const grid = document.getElementById('pax-grid');
+  const colors = ['#0A1E6E','#4B96D2','#D8356E','#1B5E20','#7B4F00','#4A1528'];
+  grid.innerHTML = STATE.pax.map((p, i) => {
+    const initials = p.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const color = colors[i % colors.length];
+    return `
+      <div class="pax-card">
+        <div class="pax-avatar" style="background:${color}">${initials || '?'}</div>
+        <div class="pax-info">
+          <div class="pax-name">${escHtml(p.name || '–')}</div>
+          <div class="pax-role">${escHtml(p.role || '')}</div>
+          <span class="pax-company">${escHtml(p.company || '')}</span>
+        </div>
+      </div>`;
+  }).join('');
+
+  const total = STATE.pax.length;
+  const jupitos = STATE.pax.filter(p => p.company.toLowerCase().includes('jupitos')).length;
+  const hz = STATE.pax.filter(p => !p.company.toLowerCase().includes('jupitos')).length;
+  document.getElementById('pax-total').textContent = total;
+  document.getElementById('pax-jupitos').textContent = jupitos;
+  document.getElementById('pax-hz').textContent = hz;
+  document.getElementById('pax-count-label').textContent = `${total} Personen`;
+}
+
+function addPax() {
+  const name = document.getElementById('pax-name').value.trim();
+  const role = document.getElementById('pax-role').value.trim();
+  const company = document.getElementById('pax-company').value.trim();
+  if (!name) return;
+  STATE.pax.push({ name, role, company });
+  saveState();
+  document.getElementById('pax-name').value = '';
+  document.getElementById('pax-role').value = '';
+  document.getElementById('pax-company').value = '';
+  renderPax();
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+initAgenda();
+</script>
+</body>
+</html>
